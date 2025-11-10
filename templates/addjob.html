@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Add Job{% endblock %}
+{% block content %}
+<div class="card mx-auto shadow" style="max-width: 600px;">
+  <div class="card-body">
+    <h4 class="text-center mb-3">Add New Job</h4>
+    <form method="POST" action="{{ url_for('addjob') }}">
+      <div class="mb-3">
+        <label>Job Title</label>
+        <input type="text" name="title" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Company</label>
+        <input type="text" name="company" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Location</label>
+        <input type="text" name="location" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Description</label>
+        <textarea name="description" class="form-control" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-success w-100">Add Job</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

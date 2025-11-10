@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Apply — {{ job.title }}{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm p-4" style="max-width:900px;margin:auto;border-radius:12px;">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <div>
+        <h4 class="mb-0">{{ job.title }}</h4>
+        <small class="text-muted">{{ job.company }} • {{ job.location or 'Not specified' }}</small>
+      </div>
+      <div class="text-end">
+        <small class="text-muted">Posted: {{ job.posted_on or '' }}</small>
+      </div>
+    </div>
+
+    <h5 class="mb-2">Confirm Application</h5>
+    <p class="text-muted">We will use your profile and resume to apply. You can change the resume or write a custom cover letter below.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Name</label>
+          <input name="name" class="form-control" value="{{ profile.name if profile and profile.name else session.get('user_name') }}">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input name="email" class="form-control" value="{{ profile.email if profile and profile.email else '' }}">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Cover Letter (optional)</label>
+          <textarea name="cover_letter" class="form-control" rows="5" placeholder="Write a short message to the employer (optional)"></textarea>
+        </div>
+
+        <div class="col-md-8">
+          <label class="form-label">Resume to submit</label>
+          {% if profile and profile.resume %}
+            <div class="mb-2 small text-muted">Current resume from profile: <a href="{{ url_for('uploaded_file_public', filename=profile.resume) }}" target="_blank">{{ profile.resume }}</a></div>
+          {% endif %}
+          <input name="resume" type="file" class="form-control">
+          <div class="form-text">Leave empty to use your profile resume, or upload a different file for this application.</div>
+        </div>
+
+        <div class="col-md-4 text-end">
+          <button class="btn btn-success mt-3">Submit Application</button>
+          <a href="{{ url_for('searchjobs') }}" class="btn btn-outline-secondary mt-3 ms-2">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

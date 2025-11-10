@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}User Dashboard{% endblock %}
+{% block content %}
+<div class="text-center mt-5">
+  <h2 class="fw-bold mb-3">Welcome, {{ user.name }}!</h2>
+  <p class="lead mb-4">Explore opportunities and apply for jobs that match your profile.</p>
+  <a href="{{ url_for('searchjobs') }}" class="btn btn-primary me-2">Search Jobs</a>
+  <a href="{{ url_for('appliedjobs') }}" class="btn btn-outline-primary">View Applications</a>
+</div>
+{% endblock %}

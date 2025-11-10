@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Applicants — Admin{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h3 class="mb-3">All Applicants</h3>
+
+  {% if applicants %}
+    <div class="list-group">
+      {% for a in applicants %}
+        <div class="list-group-item mb-2 shadow-sm rounded">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h5 class="mb-1">{{ a.user_name or a.name }}</h5>
+              <p class="mb-1"><strong>Applied for:</strong> {{ a.job_title }} at {{ a.job_company }}</p>
+              <p class="mb-1 text-muted">
+                <strong>Qualification:</strong> {{ a.qualification or 'N/A' }} |
+                <strong>Exp:</strong> {{ a.experience_years or 'N/A' }} yrs |
+                <strong>Skills:</strong> {{ a.skills or 'N/A' }}
+              </p>
+              <p class="mb-1"><strong>Cover letter:</strong> {{ a.cover_letter or '—' }}</p>
+            </div>
+            <div class="text-end">
+              <small class="text-muted">Applied on: {{ a.applied_on or 'N/A' }}</small>
+              <div class="mt-2">
+                {% if a.application_resume %}
+                  <a href="{{ url_for('admin_download_resume', filename=a.application_resume) }}" class="btn btn-sm btn-outline-primary">Download Resume (Application)</a>
+                {% elif a.profile_resume %}
+                  <a href="{{ url_for('admin_download_resume', filename=a.profile_resume) }}" class="btn btn-sm btn-outline-primary">Download Resume (Profile)</a>
+                {% else %}
+                  <span class="text-muted small">No resume</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No applicants yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

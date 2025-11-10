@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<div class="text-center mt-5">
+  <h1 class="fw-bold mb-3">Welcome to Job Portal</h1>
+  <p class="lead mb-4">Find your dream job or the perfect candidate in just a few clicks.</p>
+  <a href="{{ url_for('login') }}" class="btn btn-primary me-2">Login</a>
+  <a href="{{ url_for('register') }}" class="btn btn-outline-primary">Register</a>
+</div>
+{% endblock %}
